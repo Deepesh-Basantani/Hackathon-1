@@ -1,0 +1,4956 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alumni Connect — Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #f8fafc;
+      --card-bg: #ffffff;
+      --ink: #0f172a;
+      --text-muted: #64748b;
+      --text-light: #94a3b8;
+      --border: #e2e8f0;
+      --field-bg: #f1f5f9;
+      --pill-green-bg: #dcfce7;
+      --pill-green-text: #166534;
+      --sidebar-width: 250px;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-main);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      overflow-x: hidden;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-muted);
+    }
+
+    .input-icon-wrap input,
+    .input-icon-wrap select {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--field-bg);
+      font-size: 14px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: #000000;
+      color: #fff;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: #1e293b;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    .btn-outline:hover {
+      background: var(--field-bg);
+    }
+
+    /* --- MAIN APP LAYOUT --- */
+    #app-container {
+      display: flex;
+      width: 100%;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: var(--sidebar-width);
+      background: #ffffff;
+      color: var(--ink);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 100;
+    }
+
+    .brand {
+      padding: 24px 20px;
+      border-bottom: 1px solid transparent;
+    }
+
+    .brand-title h1 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .brand-title p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .nav-menu {
+      padding: 12px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      color: #475569;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+    }
+
+    .nav-item:hover {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+
+    .nav-item.active {
+      background: #020617;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .nav-item svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .nav-badge {
+      margin-left: auto;
+      background: #e2e8f0;
+      color: #334155;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 12px;
+    }
+
+    .sidebar-bottom {
+      padding: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn-add-alumni {
+      background: #020617;
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+    }
+
+    .sign-out-link {
+      color: #ef4444;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      padding: 6px 4px;
+      text-decoration: none;
+    }
+
+    .main-wrapper {
+      margin-left: var(--sidebar-width);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .content-area {
+      padding: 32px;
+      flex: 1;
+    }
+
+    .page-section {
+      display: none;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    /* --- DASHBOARD STYLES --- */
+    .dashboard-header {
+      margin-bottom: 28px;
+    }
+
+    .dashboard-header h2 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .dashboard-header p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .stat-main {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-title {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .stat-value {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 12px;
+      background: var(--pill-green-bg);
+      color: var(--pill-green-text);
+      font-size: 11px;
+      font-weight: 600;
+      width: fit-content;
+    }
+
+    .stat-icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--field-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+    }
+
+    /* Dashboard Body Grid */
+    .dashboard-body-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .dashboard-panel {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .panel-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: #0f172a;
+    }
+
+    /* Recent Activities Feed */
+    .activity-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .activity-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .activity-icon-wrap {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--field-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .activity-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .activity-details {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .activity-category {
+      font-weight: 600;
+      font-size: 14px;
+      color: #0f172a;
+    }
+
+    .activity-text {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .activity-time {
+      font-size: 12px;
+      color: var(--text-light);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 2px;
+    }
+
+    .btn-view-all {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      margin-top: 24px;
+      text-align: center;
+      color: var(--ink);
+    }
+
+    .btn-view-all:hover {
+      background: var(--field-bg);
+    }
+
+    /* Dashboard Event Cards Mini */
+    .event-cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .event-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      padding: 16px;
+    }
+
+    .event-card-img {
+      width: 100%;
+      height: 160px;
+      border-radius: 8px;
+      object-fit: cover;
+      margin-bottom: 14px;
+    }
+
+    .event-card-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
+
+    .event-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .event-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .event-btn {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .event-btn:hover {
+      background: var(--field-bg);
+    }
+
+    /* --- ALUMNI DIRECTORY STYLES --- */
+    .directory-header {
+      margin-bottom: 24px;
+    }
+
+    .directory-header h2 {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .directory-header p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .filter-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .filter-top-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .search-input-wrap svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--text-light);
+      pointer-events: none;
+    }
+
+    .search-input-wrap input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--field-bg);
+      font-size: 14px;
+      color: var(--ink);
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .search-input-wrap input:focus {
+      border-color: #0f172a;
+      background: #ffffff;
+    }
+
+    .filter-select {
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-size: 14px;
+      color: var(--ink);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .filter-bottom-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .btn-more-filters {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .btn-more-filters:hover {
+      background: var(--field-bg);
+    }
+
+    .directory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .alumni-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .alumni-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.05);
+    }
+
+    .alumni-avatar-wrap {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--field-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .alumni-avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .alumni-avatar-placeholder {
+      color: var(--text-light);
+    }
+
+    .alumni-name {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .alumni-role {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .alumni-company {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .alumni-info-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .alumni-info-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .alumni-info-item svg {
+      width: 16px;
+      height: 16px;
+      color: var(--text-light);
+      flex-shrink: 0;
+    }
+
+    .alumni-skills-section {
+      width: 100%;
+      text-align: left;
+      margin-bottom: 20px;
+    }
+
+    .alumni-skills-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .skills-tags-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .skill-pill {
+      background: var(--field-bg);
+      color: #334155;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .mentoring-badge {
+      align-self: flex-start;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .alumni-actions-row {
+      width: 100%;
+      margin-top: auto;
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-card-action {
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s;
+    }
+
+    .btn-card-action:hover {
+      background: var(--field-bg);
+    }
+
+    .btn-contact {
+      flex: 1;
+    }
+
+    .btn-linkedin {
+      width: 40px;
+      padding: 0;
+    }
+
+    /* --- EVENTS MANAGEMENT STYLES --- */
+    .events-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 28px;
+    }
+
+    .events-header-text h2 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .events-header-text p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .btn-create-event {
+      background: #0f172a;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.15s;
+    }
+
+    .btn-create-event:hover {
+      background: #1e293b;
+    }
+
+    .events-mgmt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .event-mgmt-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+      transition: box-shadow 0.2s ease;
+    }
+
+    .event-mgmt-card:hover {
+      box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.04);
+    }
+
+    .event-mgmt-img {
+      width: 260px;
+      height: 170px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .event-mgmt-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 170px;
+    }
+
+    .event-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 6px;
+    }
+
+    .event-title-badge-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .event-mgmt-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .badge-status {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      width: fit-content;
+    }
+
+    .badge-upcoming {
+      background: var(--pill-green-bg);
+      color: var(--pill-green-text);
+    }
+
+    .badge-past {
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .event-actions-top {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-mgmt-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-mgmt-action:hover {
+      background: var(--field-bg);
+    }
+
+    .btn-mgmt-delete {
+      border-color: #fecaca;
+      color: #dc2626;
+    }
+
+    .btn-mgmt-delete:hover {
+      background: #fef2f2;
+    }
+
+    .event-mgmt-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin: 10px 0 16px 0;
+    }
+
+    .event-meta-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px 32px;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .event-meta-grid-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .event-meta-grid-item svg {
+      color: var(--text-light);
+      flex-shrink: 0;
+    }
+
+    .event-actions-bottom {
+      display: flex;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .btn-event-dark {
+      background: #0f172a;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s;
+    }
+
+    .btn-event-dark:hover {
+      background: #1e293b;
+    }
+
+    .btn-event-light {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-event-light:hover {
+      background: var(--field-bg);
+    }
+
+    /* --- COMMUNICATION HUB STYLES --- */
+    .comm-header {
+      margin-bottom: 24px;
+    }
+
+    .comm-header h2 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .comm-header p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .comm-tabs-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+    }
+
+    .comm-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .comm-tab-btn:hover {
+      color: var(--ink);
+      background: var(--field-bg);
+    }
+
+    .comm-tab-btn.active {
+      background: #0f172a;
+      color: #ffffff;
+    }
+
+    .comm-subview {
+      display: none;
+    }
+
+    .comm-subview.active {
+      display: block;
+    }
+
+    .comm-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+      position: relative;
+      transition: box-shadow 0.2s;
+    }
+
+    .comm-card:hover {
+      box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.04);
+    }
+
+    .comm-card-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .comm-card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-priority-high {
+      background: #fef2f2;
+      color: #dc2626;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 12px;
+    }
+
+    .badge-priority-normal {
+      background: var(--field-bg);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 12px;
+    }
+
+    .badge-category {
+      background: var(--field-bg);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 12px;
+    }
+
+    .comm-card-body {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .comm-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--text-light);
+      border-top: 1px solid transparent;
+    }
+
+    .comm-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .comm-meta-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .comm-stat-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .comm-actions-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .comm-form-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+
+    .comm-form-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 20px;
+    }
+
+    .comm-form-card .form-group {
+      margin-bottom: 18px;
+    }
+
+    .comm-form-card textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--field-bg);
+      font-size: 14px;
+      font-family: var(--font-body);
+      color: var(--ink);
+      outline: none;
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .comm-form-card textarea:focus {
+      border-color: #0f172a;
+      background: #ffffff;
+    }
+
+    .btn-comm-submit {
+      background: #0f172a;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.15s;
+    }
+
+    .btn-comm-submit:hover {
+      background: #1e293b;
+    }
+
+    /* --- MENTORSHIP PROGRAM STYLES --- */
+    .mentorship-header {
+      margin-bottom: 24px;
+    }
+
+    .mentorship-header h2 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .mentorship-header p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .mentorship-tabs-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .mentorship-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .mentorship-tab-btn:hover {
+      color: var(--ink);
+      background: var(--field-bg);
+    }
+
+    .mentorship-tab-btn.active {
+      background: #0f172a;
+      color: #ffffff;
+    }
+
+    .mentorship-subview {
+      display: none;
+    }
+
+    .mentorship-subview.active {
+      display: block;
+    }
+
+    /* Find Mentor Grid & Cards */
+    .mentor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 20px;
+    }
+
+    .mentor-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .mentor-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.04);
+    }
+
+    .mentor-profile-header {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+
+    .mentor-avatar-wrap {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--field-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .mentor-avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .mentor-title-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .mentor-name {
+      font-size: 17px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .mentor-role {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .mentor-company {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .mentor-rating-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #0f172a;
+      margin-top: 4px;
+    }
+
+    .mentor-rating-star {
+      color: #f59e0b;
+      font-size: 14px;
+    }
+
+    .mentor-bio {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .mentor-meta-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .mentor-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mentor-meta-item svg {
+      width: 16px;
+      height: 16px;
+      color: var(--text-light);
+      flex-shrink: 0;
+    }
+
+    .mentor-expertise-section {
+      margin-bottom: 20px;
+    }
+
+    .mentor-expertise-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .mentor-actions-row {
+      margin-top: auto;
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-mentor-request {
+      flex: 1;
+      background: #0f172a;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s;
+    }
+
+    .btn-mentor-request:hover {
+      background: #1e293b;
+    }
+
+    .btn-mentor-profile {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-mentor-profile:hover {
+      background: var(--field-bg);
+    }
+
+    /* My Sessions & Requests Cards */
+    .mentorship-card-container {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .mentorship-container-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 20px;
+    }
+
+    .session-item-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+      background: #ffffff;
+    }
+
+    .session-item-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .session-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 4px;
+    }
+
+    .session-item-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .session-item-with {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .badge-call-type {
+      background: var(--field-bg);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 12px;
+    }
+
+    .session-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .badge-req-pending {
+      background: #fef3c7;
+      color: #d97706;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 12px;
+    }
+
+    .badge-req-accepted {
+      background: var(--pill-green-bg);
+      color: var(--pill-green-text);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 12px;
+    }
+
+    .form-row-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    /* --- DONATION TRACKING STYLES --- */
+    .donations-header {
+      margin-bottom: 24px;
+    }
+
+    .donations-header h2 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .donations-header p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .donations-tabs-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .donations-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .donations-tab-btn:hover {
+      color: var(--ink);
+      background: var(--field-bg);
+    }
+
+    .donations-tab-btn.active {
+      background: #0f172a;
+      color: #ffffff;
+    }
+
+    .donations-subview {
+      display: none;
+    }
+
+    .donations-subview.active {
+      display: block;
+    }
+
+    /* Progress Bar Styles */
+    .progress-bar-container {
+      width: 100%;
+      height: 10px;
+      background: var(--field-bg);
+      border-radius: 8px;
+      overflow: hidden;
+      margin: 12px 0;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: #0f172a;
+      border-radius: 8px;
+      transition: width 0.3s ease;
+    }
+
+    /* Donation Amount Presets */
+    .donation-presets-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .btn-preset-amount {
+      padding: 12px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+
+    .btn-preset-amount:hover,
+    .btn-preset-amount.active {
+      border-color: #0f172a;
+      background: var(--field-bg);
+    }
+
+    /* Leaderboard Items */
+    .leaderboard-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .leaderboard-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      background: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .leaderboard-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .rank-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--field-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      color: #0f172a;
+    }
+
+    .donor-details-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .donor-details-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .donor-amount-total {
+      text-align: right;
+    }
+
+    .donor-amount-val {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .donor-amount-lbl {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 13.5px;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .checkbox-group input {
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    /* --- HELP CENTRE STYLES --- */
+    .help-header {
+      margin-bottom: 24px;
+    }
+
+    .help-header h2 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .help-header p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .help-resources-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .help-resource-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+
+    .help-resource-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.04);
+    }
+
+    .help-card-icon-wrap {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--field-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0f172a;
+      flex-shrink: 0;
+    }
+
+    .help-card-content {
+      flex: 1;
+    }
+
+    .help-card-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .help-card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .help-card-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .faq-category-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 28px 0 10px 0;
+    }
+
+    .faq-category-title:first-child {
+      margin-top: 0;
+    }
+
+    .faq-group-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .faq-item-row {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-item-row:last-child {
+      border-bottom: none;
+    }
+
+    .faq-question-btn {
+      width: 100%;
+      padding: 16px 20px;
+      background: transparent;
+      border: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: #0f172a;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .faq-question-btn:hover {
+      background: var(--field-bg);
+    }
+
+    .faq-arrow {
+      color: var(--text-light);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .faq-item-row.active .faq-arrow {
+      transform: rotate(90deg);
+      color: #0f172a;
+    }
+
+    .faq-answer-body {
+      display: none;
+      padding: 0 20px 16px 20px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .faq-item-row.active .faq-answer-body {
+      display: block;
+    }
+
+    .still-need-help-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      text-align: center;
+      margin-top: 32px;
+      margin-bottom: 20px;
+    }
+
+    .still-need-help-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .still-need-help-card p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* --- SETTINGS STYLES --- */
+    .settings-header {
+      margin-bottom: 28px;
+    }
+
+    .settings-header h2 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .settings-header p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .settings-layout {
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+    }
+
+    .settings-nav {
+      width: 200px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .settings-tab-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s;
+    }
+
+    .settings-tab-btn:hover {
+      background: var(--field-bg);
+      color: var(--ink);
+    }
+
+    .settings-tab-btn.active {
+      background: #0f172a;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .settings-tab-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .settings-content-panel {
+      flex: 1;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    .settings-subview {
+      display: none;
+    }
+
+    .settings-subview.active {
+      display: block;
+    }
+
+    .settings-panel-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .settings-panel-sub {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Toggle Rows */
+    .setting-toggle-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .setting-toggle-row {
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .setting-toggle-row:last-child {
+      border-bottom: none;
+    }
+
+    .setting-toggle-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .setting-toggle-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .setting-toggle-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Switch Toggle Component */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #cbd5e1;
+      transition: .25s;
+      border-radius: 24px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .25s;
+      border-radius: 50%;
+    }
+
+    input:checked+.slider {
+      background-color: #0f172a;
+    }
+
+    input:checked+.slider:before {
+      transform: translateX(20px);
+    }
+
+    /* Terms Scroll Box */
+    .terms-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--field-bg);
+      padding: 20px;
+      max-height: 280px;
+      overflow-y: auto;
+      font-size: 13.5px;
+      color: #334155;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .terms-box h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 16px 0 6px 0;
+    }
+
+    .terms-box h4:first-child {
+      margin-top: 0;
+    }
+
+    .terms-bottom-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .terms-date-text {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Language Grid */
+    .language-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .language-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      transition: all 0.15s;
+      background: #ffffff;
+    }
+
+    .language-card:hover {
+      border-color: #94a3b8;
+      background: var(--field-bg);
+    }
+
+    .language-card.selected {
+      border-color: #0f172a;
+      background: #f8fafc;
+      box-shadow: 0 0 0 1px #0f172a;
+    }
+
+    .lang-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .lang-country {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .lang-check {
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    @media (max-width: 900px) {
+      .event-mgmt-card {
+        flex-direction: column;
+      }
+
+      .event-mgmt-img {
+        width: 100%;
+        height: 200px;
+      }
+
+      .form-row-2col,
+      .help-resources-grid,
+      .settings-layout,
+      .language-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .settings-layout {
+        flex-direction: column;
+      }
+
+      .settings-nav {
+        width: 100%;
+      }
+
+      .donation-presets-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Floating Question Button */
+    .help-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #0f172a;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- MAIN APP INTERFACE -->
+  <div id="app-container">
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-title">
+          <h1>Alumni Connect</h1>
+          <p>Management System</p>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <a class="nav-item active" onclick="switchTab('dashboard', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          </svg>
+          Dashboard
+        </a>
+        <a class="nav-item" onclick="switchTab('directory', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+          Alumni Directory
+        </a>
+        <a class="nav-item" onclick="switchTab('events', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <path d="M16 2v4" />
+            <path d="M8 2v4" />
+            <path d="M3 10h18" />
+          </svg>
+          Events
+        </a>
+        <a class="nav-item" onclick="switchTab('communication', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+          Communication
+          <span class="nav-badge">3</span>
+        </a>
+        <a class="nav-item" onclick="switchTab('mentorship', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+          </svg>
+          Mentorship
+        </a>
+        <a class="nav-item" onclick="switchTab('donations', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path
+              d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+          </svg>
+          Donations
+        </a>
+        <a class="nav-item" onclick="switchTab('help', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          Help Centre
+        </a>
+        <a class="nav-item" onclick="switchTab('settings', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3" />
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+          Settings
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button class="btn-add-alumni" onclick="alert('Add Alumni dialog opened.')">
+          <span style="font-size:16px;">+</span> Add Alumni
+        </button>
+        <a class="sign-out-link" window.path="/logout" href="alumni-signin-demo.html">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+          Sign Out
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <main class="content-area">
+
+        <!-- DASHBOARD PAGE -->
+        <section id="sec-dashboard" class="page-section active">
+
+          <div class="dashboard-header">
+            <h2>Dashboard</h2>
+            <p>Welcome back! Here's what's happening with your alumni network.</p>
+          </div>
+
+          <!-- Top 4 Metric Cards -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-main">
+                <span class="stat-title">Total Alumni</span>
+                <span class="stat-value">2,847</span>
+                <span class="stat-pill">+12%</span>
+              </div>
+              <div class="stat-icon-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-main">
+                <span class="stat-title">Active Members</span>
+                <span class="stat-value">1,923</span>
+                <span class="stat-pill">+8%</span>
+              </div>
+              <div class="stat-icon-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-main">
+                <span class="stat-title">Upcoming Events</span>
+                <span class="stat-value">5</span>
+              </div>
+              <div class="stat-icon-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="18" rx="2" />
+                  <path d="M16 2v4" />
+                  <path d="M8 2v4" />
+                  <path d="M3 10h18" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-main">
+                <span class="stat-title">Monthly Donations</span>
+                <span class="stat-value">₹12,450</span>
+                <span class="stat-pill">+24%</span>
+              </div>
+              <div class="stat-icon-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                  <polyline points="17 6 23 6 23 12" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dashboard Grid: Recent Activities & Upcoming Events -->
+          <div class="dashboard-body-grid">
+
+            <!-- Recent Activities Panel -->
+            <div class="dashboard-panel">
+              <h3 class="panel-title">Recent Activities</h3>
+              <div class="activity-feed">
+
+                <div class="activity-item">
+                  <div class="activity-icon-wrap">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="3" width="18" height="18" rx="2" />
+                      <circle cx="8.5" cy="8.5" r="1.5" />
+                      <polyline points="21 15 16 10 5 21" />
+                    </svg>
+                  </div>
+                  <div class="activity-details">
+                    <div class="activity-category">New Alumni</div>
+                    <div class="activity-text">Sarah Johnson joined the network</div>
+                    <div class="activity-time">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="12 6 12 12 16 14" />
+                      </svg>
+                      2 hours ago
+                    </div>
+                  </div>
+                </div>
+
+                <div class="activity-item">
+                  <div class="activity-icon-wrap">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                    </svg>
+                  </div>
+                  <div class="activity-details">
+                    <div class="activity-category">Event</div>
+                    <div class="activity-text">Annual Networking Gala scheduled</div>
+                    <div class="activity-time">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="12 6 12 16 14" />
+                      </svg>
+                      4 hours ago
+                    </div>
+                  </div>
+                </div>
+
+                <div class="activity-item">
+                  <img
+                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80"
+                    alt="Michael Chen" class="activity-avatar">
+                  <div class="activity-details">
+                    <div class="activity-category">Donation</div>
+                    <div class="activity-text">Michael Chen donated $500</div>
+                    <div class="activity-time">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="12 6 12 12 16 14" />
+                      </svg>
+                      6 hours ago
+                    </div>
+                  </div>
+                </div>
+
+                <div class="activity-item">
+                  <div class="activity-icon-wrap">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                    </svg>
+                  </div>
+                  <div class="activity-details">
+                    <div class="activity-category">Mentorship</div>
+                    <div class="activity-text">New mentor-mentee match created</div>
+                    <div class="activity-time">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="12 6 12 12 16 14" />
+                      </svg>
+                      1 day ago
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+              <button class="btn-view-all">View All Activities</button>
+            </div>
+
+            <!-- Upcoming Events Panel -->
+            <div class="dashboard-panel">
+              <h3 class="panel-title">Upcoming Events</h3>
+              <div class="event-cards-list">
+
+                <div class="event-card">
+                  <img
+                    src="https://images.unsplash.com/photo-1511578314322-379afb476865?w=600&auto=format&fit=crop&q=80"
+                    alt="Annual Alumni Networking Gala" class="event-card-img">
+                  <div class="event-card-title">Annual Alumni Networking Gala</div>
+                  <div class="event-meta">
+                    <div class="event-meta-item">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" />
+                        <path d="M16 2v4" />
+                        <path d="M8 2v4" />
+                        <path d="M3 10h18" />
+                      </svg>
+                      March 15, 2025
+                    </div>
+                    <div class="event-meta-item">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                        <circle cx="12" cy="10" r="3" />
+                      </svg>
+                      University Convention Center
+                    </div>
+                    <div class="event-meta-item">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                        <circle cx="9" cy="7" r="4" />
+                      </svg>
+                      156 attendees
+                    </div>
+                  </div>
+                  <button class="event-btn">View Details</button>
+                </div>
+
+                <div class="event-card">
+                  <img
+                    src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&auto=format&fit=crop&q=80"
+                    alt="Career Development Workshop" class="event-card-img">
+                  <div class="event-card-title">Career Development Workshop</div>
+                  <div class="event-meta">
+                    <div class="event-meta-item">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" />
+                        <path d="M16 2v4" />
+                        <path d="M8 2v4" />
+                        <path d="M3 10h18" />
+                      </svg>
+                      March 20, 2025
+                    </div>
+                    <div class="event-meta-item">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                        <circle cx="12" cy="10" r="3" />
+                      </svg>
+                      Online
+                    </div>
+                    <div class="event-meta-item">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                        <circle cx="9" cy="7" r="4" />
+                      </svg>
+                      89 attendees
+                    </div>
+                  </div>
+                  <button class="event-btn">View Details</button>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- ALUMNI DIRECTORY PAGE -->
+        <section id="sec-directory" class="page-section">
+          <div class="directory-header">
+            <h2>Alumni Directory</h2>
+            <p>Connect with fellow alumni and expand your network.</p>
+          </div>
+
+          <!-- Search & Filter Bar -->
+          <div class="filter-card">
+            <div class="filter-top-row">
+              <div class="search-input-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="directory-search" placeholder="Search by name, company, or position..."
+                  oninput="filterAlumni()">
+              </div>
+              <select class="filter-select" id="filter-year" onchange="filterAlumni()">
+                <option value="">All Years</option>
+                <option value="2017">2017</option>
+                <option value="2018">2018</option>
+                <option value="2019">2019</option>
+                <option value="2020">2020</option>
+              </select>
+              <select class="filter-select" id="filter-degree" onchange="filterAlumni()">
+                <option value="">All Degrees</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Business Administration">Business Administration</option>
+                <option value="Marketing">Marketing</option>
+                <option value="Mechanical Engineering">Mechanical Engineering</option>
+              </select>
+            </div>
+            <div class="filter-bottom-row">
+              <span id="alumni-count">Showing 4 of 4 alumni</span>
+              <button class="btn-more-filters">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                </svg>
+                More Filters
+              </button>
+            </div>
+          </div>
+
+          <!-- Alumni Grid -->
+          <div class="directory-grid" id="alumni-grid">
+
+            <!-- Card 1: Sarah Johnson -->
+            <div class="alumni-card" data-name="Sarah Johnson" data-company="Tech Corp"
+              data-role="Senior Software Engineer" data-year="2018" data-degree="Computer Science">
+              <div class="alumni-avatar-wrap">
+                <svg class="alumni-avatar-placeholder" width="36" height="36" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.5">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <circle cx="8.5" cy="8.5" r="1.5" />
+                  <polyline points="21 15 16 10 5 21" />
+                </svg>
+              </div>
+              <div class="alumni-name">Sarah Johnson</div>
+              <div class="alumni-role">Senior Software Engineer</div>
+              <div class="alumni-company">Tech Corp</div>
+
+              <div class="alumni-info-list">
+                <div class="alumni-info-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                    <path d="M16 2v4" />
+                    <path d="M8 2v4" />
+                    <path d="M3 10h18" />
+                  </svg>
+                  Class of 2018
+                </div>
+                <div class="alumni-info-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                    <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                  </svg>
+                  Computer Science
+                </div>
+                <div class="alumni-info-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  Mumbai, India
+                </div>
+              </div>
+
+              <div class="alumni-skills-section">
+                <div class="alumni-skills-label">Skills:</div>
+                <div class="skills-tags-wrap">
+                  <span class="skill-pill">React</span>
+                  <span class="skill-pill">Node.js</span>
+                  <span class="skill-pill">System Architecture</span>
+                </div>
+              </div>
+
+              <div class="mentoring-badge">Available for Mentoring</div>
+
+              <div class="alumni-actions-row">
+                <button class="btn-card-action btn-contact">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <path d="m2 7 10 6 10-6" />
+                  </svg>
+                  Contact
+                </button>
+                <button class="btn-card-action btn-linkedin" title="LinkedIn Profile">
+                  <span style="font-weight:700; font-size:12px; font-family:sans-serif;">in</span>
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                    <polyline points="15 3 21 3 21 9" />
+                    <line x1="10" y1="14" x2="21" y2="3" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Card 2: Michael Chen -->
+            <div class="alumni-card" data-name="Michael Chen" data-company="StartupXYZ" data-role="Product Manager"
+              data-year="2020" data-degree="Business Administration">
+              <div class="alumni-avatar-wrap">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80"
+                  alt="Michael Chen">
+              </div>
+              <div class="alumni-name">Michael Chen</div>
+              <div class="alumni-role">Product Manager</div>
+              <div class="alumni-company">StartupXYZ</div>
+
+              <div class="alumni-info-list">
+                <div class="alumni-info-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                    <path d="M16 2v4" />
+                    <path d="M8 2v4" />
+                    <path d="M3 10h18" />
+                  </svg>
+                  Class of 2020
+                </div>
+                <div class="alumni-info-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                    <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                  </svg>
+                  Information Technology
+                </div>
+                <div class="alumni-info-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  palghar, Maharashtra
+                </div>
+              </div>
+
+              <div class="alumni-skills-section">
+                <div class="alumni-skills-label">Skills:</div>
+                <div class="skills-tags-wrap">
+                  <span class="skill-pill">Product Strategy</span>
+                  <span class="skill-pill">Agile</span>
+                  <span class="skill-pill">User Research</span>
+                </div>
+              </div>
+
+              <div class="mentoring-badge">Available for Mentoring</div>
+
+              <div class="alumni-actions-row">
+                <button class="btn-card-action btn-contact">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <path d="m2 7 10 6 10-6" />
+                  </svg>
+                  Contact
+                </button>
+                <button class="btn-card-action btn-linkedin" title="LinkedIn Profile">
+                  <span style="font-weight:700; font-size:12px; font-family:sans-serif;">in</span>
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                    <polyline points="15 3 21 3 21 9" />
+                    <line x1="10" y1="14" x2="21" y2="3" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Card 3: Emily Rodriguez -->
+            <div class="alumni-card" data-name="Emily Rodriguez" data-company="Global Brand Co"
+              data-role="Marketing Director" data-year="2019" data-degree="Marketing">
+              <div class="alumni-avatar-wrap">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80"
+                  alt="Emily Rodriguez">
+              </div>
+              <div class="alumni-name">Emily Rodriguez</div>
+              <div class="alumni-role">Marketing Director</div>
+              <div class="alumni-company">Global Brand Co</div>
+
+              <div class="alumni-info-list">
+                <div class="alumni-info-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                    <path d="M16 2v4" />
+                    <path d="M8 2v4" />
+                    <path d="M3 10h18" />
+                  </svg>
+                  Class of 2019
+                </div>
+                <div class="alumni-info-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                    <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                  </svg>
+                  AI & DS
+                </div>
+                <div class="alumni-info-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  Delhi, India
+                </div>
+              </div>
+
+              <div class="alumni-skills-section">
+                <div class="alumni-skills-label">Skills:</div>
+                <div class="skills-tags-wrap">
+                  <span class="skill-pill">Digital Marketing</span>
+                  <span class="skill-pill">SEO</span>
+                  <span class="skill-pill">Brand Strategy</span>
+                </div>
+              </div>
+
+              <div class="alumni-actions-row">
+                <button class="btn-card-action btn-contact">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <path d="m2 7 10 6 10-6" />
+                  </svg>
+                  Contact
+                </button>
+                <button class="btn-card-action btn-linkedin" title="LinkedIn Profile">
+                  <span style="font-weight:700; font-size:12px; font-family:sans-serif;">in</span>
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                    <polyline points="15 3 21 3 21 9" />
+                    <line x1="10" y1="14" x2="21" y2="3" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Card 4: David Park -->
+            <div class="alumni-card" data-name="David Park" data-company="AutoTech Industries"
+              data-role="Engineering Manager" data-year="2017" data-degree="Mechanical Engineering">
+              <div class="alumni-avatar-wrap">
+                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&auto=format&fit=crop&q=80"
+                  alt="David Park">
+              </div>
+              <div class="alumni-name">David Park</div>
+              <div class="alumni-role">Engineering Manager</div>
+              <div class="alumni-company">AutoTech Industries</div>
+
+              <div class="alumni-info-list">
+                <div class="alumni-info-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                    <path d="M16 2v4" />
+                    <path d="M8 2v4" />
+                    <path d="M3 10h18" />
+                  </svg>
+                  Class of 2017
+                </div>
+                <div class="alumni-info-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                    <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                  </svg>
+                  AI & ML
+                </div>
+                <div class="alumni-info-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  Pune, India
+                </div>
+              </div>
+
+              <div class="alumni-skills-section">
+                <div class="alumni-skills-label">Skills:</div>
+                <div class="skills-tags-wrap">
+                  <span class="skill-pill">CAD Design</span>
+                  <span class="skill-pill">Project Management</span>
+                  <span class="skill-pill">Manufacturing</span>
+                </div>
+              </div>
+
+              <div class="alumni-actions-row">
+                <button class="btn-card-action btn-contact">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <path d="m2 7 10 6 10-6" />
+                  </svg>
+                  Contact
+                </button>
+                <button class="btn-card-action btn-linkedin" title="LinkedIn Profile">
+                  <span style="font-weight:700; font-size:12px; font-family:sans-serif;">in</span>
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                    <polyline points="15 3 21 3 21 9" />
+                    <line x1="10" y1="14" x2="21" y2="3" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- EVENTS MANAGEMENT PAGE -->
+        <section id="sec-events" class="page-section">
+          <div class="events-header-row">
+            <div class="events-header-text">
+              <h2>Events Management</h2>
+              <p>Create and manage alumni events and gatherings.</p>
+            </div>
+            <button class="btn-create-event" onclick="alert('Create Event dialog opened.')">
+              <span style="font-size:16px; font-weight:700;">+</span> Create Event
+            </button>
+          </div>
+
+          <div class="events-mgmt-list">
+
+            <!-- Event 1: Annual Alumni Networking Gala -->
+            <div class="event-mgmt-card">
+              <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?w=600&auto=format&fit=crop&q=80"
+                alt="Annual Alumni Networking Gala" class="event-mgmt-img">
+              <div class="event-mgmt-content">
+                <div class="event-top-bar">
+                  <div class="event-title-badge-group">
+                    <div class="event-mgmt-title">Annual Alumni Networking Gala</div>
+                    <span class="badge-status badge-upcoming">Upcoming</span>
+                  </div>
+                  <div class="event-actions-top">
+                    <button class="btn-mgmt-action">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                      </svg>
+                      Edit
+                    </button>
+                    <button class="btn-mgmt-action btn-mgmt-delete">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <polyline points="3 6 5 6 21 6" />
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                        <line x1="10" y1="11" x2="10" y2="17" />
+                        <line x1="14" y1="11" x2="14" y2="17" />
+                      </svg>
+                      Delete
+                    </button>
+                  </div>
+                </div>
+
+                <p class="event-mgmt-desc">
+                  Join us for an elegant evening of networking, celebration, and reconnection with fellow alumni. Enjoy
+                  dinner, awards ceremony, and keynote presentation.
+                </p>
+
+                <div class="event-meta-grid">
+                  <div class="event-meta-grid-item">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="4" width="18" height="18" rx="2" />
+                      <path d="M16 2v4" />
+                      <path d="M8 2v4" />
+                      <path d="M3 10h18" />
+                    </svg>
+                    3/15/2025
+                  </div>
+                  <div class="event-meta-grid-item">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10" />
+                      <polyline points="12 6 12 12 16 14" />
+                    </svg>
+                    6:00 PM - 10:00 PM
+                  </div>
+                  <div class="event-meta-grid-item">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                    University Convention Center
+                  </div>
+                  <div class="event-meta-grid-item">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                      <circle cx="9" cy="7" r="4" />
+                      <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                    </svg>
+                    156/200 attendees
+                  </div>
+                </div>
+
+                <div class="event-actions-bottom">
+                  <button class="btn-event-dark">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                      <polyline points="15 3 21 3 21 9" />
+                      <line x1="10" y1="14" x2="21" y2="3" />
+                    </svg>
+                    View Details
+                  </button>
+                  <button class="btn-event-light">View Attendees</button>
+                  <button class="btn-event-light">Send Reminder</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Event 2: Career Development Workshop -->
+            <div class="event-mgmt-card">
+              <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&auto=format&fit=crop&q=80"
+                alt="Career Development Workshop" class="event-mgmt-img">
+              <div class="event-mgmt-content">
+                <div class="event-top-bar">
+                  <div class="event-title-badge-group">
+                    <div class="event-mgmt-title">Career Development Workshop</div>
+                    <span class="badge-status badge-upcoming">Upcoming</span>
+                  </div>
+                  <div class="event-actions-top">
+                    <button class="btn-mgmt-action">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                      </svg>
+                      Edit
+                    </button>
+                    <button class="btn-mgmt-action btn-mgmt-delete">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <polyline points="3 6 5 6 21 6" />
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                        <line x1="10" y1="11" x2="10" y2="17" />
+                        <line x1="14" y1="11" x2="14" y2="17" />
+                      </svg>
+                      Delete
+                    </button>
+                  </div>
+                </div>
+
+                <p class="event-mgmt-desc">
+                  Interactive workshop focusing on career advancement, resume building, and interview skills. Perfect
+                  for recent graduates and career changers.
+                </p>
+
+                <div class="event-meta-grid">
+                  <div class="event-meta-grid-item">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="4" width="18" height="18" rx="2" />
+                      <path d="M16 2v4" />
+                      <path d="M8 2v4" />
+                      <path d="M3 10h18" />
+                    </svg>
+                    3/20/2025
+                  </div>
+                  <div class="event-meta-grid-item">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10" />
+                      <polyline points="12 6 12 12 16 14" />
+                    </svg>
+                    2:00 PM - 5:00 PM
+                  </div>
+                  <div class="event-meta-grid-item">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                    Online (Zoom)
+                  </div>
+                  <div class="event-meta-grid-item">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                      <circle cx="9" cy="7" r="4" />
+                      <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                    </svg>
+                    89/100 attendees
+                  </div>
+                </div>
+
+                <div class="event-actions-bottom">
+                  <button class="btn-event-dark">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                      <polyline points="15 3 21 3 21 9" />
+                      <line x1="10" y1="14" x2="21" y2="3" />
+                    </svg>
+                    View Details
+                  </button>
+                  <button class="btn-event-light">View Attendees</button>
+                  <button class="btn-event-light">Send Reminder</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Event 3: Tech Industry Meetup -->
+            <div class="event-mgmt-card">
+              <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=600&auto=format&fit=crop&q=80"
+                alt="Tech Industry Meetup" class="event-mgmt-img">
+              <div class="event-mgmt-content">
+                <div class="event-top-bar">
+                  <div class="event-title-badge-group">
+                    <div class="event-mgmt-title">Tech Industry Meetup</div>
+                    <span class="badge-status badge-past">Past</span>
+                  </div>
+                  <div class="event-actions-top">
+                    <button class="btn-mgmt-action">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                      </svg>
+                      Edit
+                    </button>
+                    <button class="btn-mgmt-action btn-mgmt-delete">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <polyline points="3 6 5 6 21 6" />
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                        <line x1="10" y1="11" x2="10" y2="17" />
+                        <line x1="14" y1="11" x2="14" y2="17" />
+                      </svg>
+                      Delete
+                    </button>
+                  </div>
+                </div>
+
+                <p class="event-mgmt-desc">
+                  Casual meetup for alumni working in technology. Share experiences, discuss trends, and explore
+                  collaboration opportunities.
+                </p>
+
+                <div class="event-meta-grid">
+                  <div class="event-meta-grid-item">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="4" width="18" height="18" rx="2" />
+                      <path d="M16 2v4" />
+                      <path d="M8 2v4" />
+                      <path d="M3 10h18" />
+                    </svg>
+                    2/28/2025
+                  </div>
+                  <div class="event-meta-grid-item">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10" />
+                      <polyline points="12 6 12 12 16 14" />
+                    </svg>
+                    7:00 PM - 9:00 PM
+                  </div>
+                  <div class="event-meta-grid-item">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                    Tech Hub Downtown
+                  </div>
+                  <div class="event-meta-grid-item">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                      <circle cx="9" cy="7" r="4" />
+                      <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                    </svg>
+                    45/50 attendees
+                  </div>
+                </div>
+
+                <div class="event-actions-bottom">
+                  <button class="btn-event-dark">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                      <polyline points="15 3 21 3 21 9" />
+                      <line x1="10" y1="14" x2="21" y2="3" />
+                    </svg>
+                    View Details
+                  </button>
+                  <button class="btn-event-light">View Attendees</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- COMMUNICATION HUB PAGE -->
+        <section id="sec-communication" class="page-section">
+          <div class="comm-header">
+            <h2>Communication Hub</h2>
+            <p>Stay connected with announcements and community discussions.</p>
+          </div>
+
+          <!-- Sub-navigation Tabs -->
+          <div class="comm-tabs-bar">
+            <button class="comm-tab-btn active" onclick="switchCommSubTab('announcements', this)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+              </svg>
+              Announcements
+            </button>
+            <button class="comm-tab-btn" onclick="switchCommSubTab('discussions', this)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+              Discussions
+            </button>
+            <button class="comm-tab-btn" onclick="switchCommSubTab('create', this)">
+              <span style="font-weight:700; font-size:16px;">+</span> Create
+            </button>
+          </div>
+
+          <!-- Sub-view 1: Announcements -->
+          <div id="comm-sub-announcements" class="comm-subview active">
+            <div class="filter-card">
+              <div class="filter-top-row">
+                <div class="search-input-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                  <input type="text" placeholder="Search announcements...">
+                </div>
+                <button class="btn-more-filters">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                  </svg>
+                  Filter
+                </button>
+              </div>
+            </div>
+
+            <!-- Announcement Card 1 -->
+            <div class="comm-card">
+              <div class="comm-card-title-row">
+                <div class="comm-card-title">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="17" x2="12" y2="22" />
+                    <path
+                      d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6a3 3 0 0 0-6 0v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z" />
+                  </svg>
+                  Annual Alumni Gala Registration Open
+                </div>
+                <span class="badge-priority-high">High Priority</span>
+              </div>
+              <div class="comm-card-body">
+                We're excited to announce that registration for our Annual Alumni Gala is now open! This year's theme is
+                'Celebrating Success, Building Future'. Join us for an evening of networking, awards, and celebration.
+              </div>
+              <div class="comm-card-footer">
+                <div class="comm-meta-left">
+                  <span>By Admin Team</span>
+                  <span>•</span>
+                  <span>1/10/2025</span>
+                </div>
+                <div class="comm-meta-right">
+                  <span>234 views</span>
+                  <span>12 replies</span>
+                </div>
+              </div>
+              <div class="comm-actions-row">
+                <button class="btn-event-light">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                  </svg>
+                  Reply
+                </button>
+                <button class="btn-event-light">Share</button>
+              </div>
+            </div>
+
+            <!-- Announcement Card 2 -->
+            <div class="comm-card">
+              <div class="comm-card-title-row">
+                <div class="comm-card-title">New Mentorship Program Launch</div>
+                <span class="badge-priority-normal">Normal</span>
+              </div>
+              <div class="comm-card-body">
+                We're launching a new mentorship program to connect experienced alumni with recent graduates. If you're
+                interested in becoming a mentor or mentee, please sign up through your profile.
+              </div>
+              <div class="comm-card-footer">
+                <div class="comm-meta-left">
+                  <span>By Admin Team</span>
+                  <span>•</span>
+                  <span>1/05/2025</span>
+                </div>
+                <div class="comm-meta-right">
+                  <span>189 views</span>
+                  <span>8 replies</span>
+                </div>
+              </div>
+              <div class="comm-actions-row">
+                <button class="btn-event-light">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                  </svg>
+                  Reply
+                </button>
+                <button class="btn-event-light">Share</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-view 2: Discussions -->
+          <div id="comm-sub-discussions" class="comm-subview">
+            <div class="filter-card">
+              <div class="filter-top-row">
+                <div class="search-input-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                  <input type="text" placeholder="Search discussions...">
+                </div>
+                <button class="btn-more-filters">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                  </svg>
+                  Filter by Category
+                </button>
+              </div>
+            </div>
+
+            <!-- Discussion Card 1 -->
+            <div class="comm-card">
+              <div class="comm-card-title-row">
+                <div class="comm-card-title">Job Opportunities in Tech</div>
+                <span class="badge-category">Career</span>
+              </div>
+              <div class="comm-card-body">
+                Thanks for sharing! I'll definitely apply to the Google position.
+              </div>
+              <div class="comm-card-footer">
+                <div class="comm-meta-left">
+                  <span>Started by Sarah Johnson</span>
+                  <span>•</span>
+                  <span>2 hours ago</span>
+                </div>
+                <div class="comm-meta-right">
+                  <div class="comm-stat-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                    </svg>
+                    15
+                  </div>
+                  <div class="comm-stat-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                      <circle cx="9" cy="7" r="4" />
+                      <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                    </svg>
+                    8
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Discussion Card 2 -->
+            <div class="comm-card">
+              <div class="comm-card-title-row">
+                <div class="comm-card-title">Class of 2020 Reunion Planning</div>
+                <span class="badge-category">Events</span>
+              </div>
+              <div class="comm-card-body">
+                I think the park venue would be perfect for the outdoor activities.
+              </div>
+              <div class="comm-card-footer">
+                <div class="comm-meta-left">
+                  <span>Started by Michael Chen</span>
+                  <span>•</span>
+                  <span>5 hours ago</span>
+                </div>
+                <div class="comm-meta-right">
+                  <div class="comm-stat-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                    </svg>
+                    23
+                  </div>
+                  <div class="comm-stat-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                      <circle cx="9" cy="7" r="4" />
+                      <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                    </svg>
+                    12
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-view 3: Create Form -->
+          <div id="comm-sub-create" class="comm-subview">
+            <!-- Create Announcement Card -->
+            <div class="comm-form-card">
+              <h3>Create Announcement</h3>
+              <form onsubmit="event.preventDefault(); alert('Announcement created!');">
+                <div class="form-group">
+                  <label>Title</label>
+                  <div class="input-icon-wrap">
+                    <input type="text" placeholder="Announcement title" required>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Priority</label>
+                  <div class="input-icon-wrap">
+                    <select>
+                      <option value="Normal">Normal Priority</option>
+                      <option value="High">High Priority</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Content</label>
+                  <textarea placeholder="Write your announcement..." required></textarea>
+                </div>
+                <button type="submit" class="btn-comm-submit">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="22" y1="2" x2="11" y2="13" />
+                    <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                  </svg>
+                  Send Announcement
+                </button>
+              </form>
+            </div>
+
+            <!-- Start Discussion Card -->
+            <div class="comm-form-card">
+              <h3>Start Discussion</h3>
+              <form onsubmit="event.preventDefault(); alert('Discussion started!');">
+                <div class="form-group">
+                  <label>Discussion Title</label>
+                  <div class="input-icon-wrap">
+                    <input type="text" placeholder="Discussion title" required>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Category</label>
+                  <div class="input-icon-wrap">
+                    <select required>
+                      <option value="">Select Category</option>
+                      <option value="Career">Career</option>
+                      <option value="Events">Events</option>
+                      <option value="Business">Business</option>
+                      <option value="General">General</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Content</label>
+                  <textarea placeholder="Start the conversation..." required></textarea>
+                </div>
+                <button type="submit" class="btn-comm-submit">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                  </svg>
+                  Start Discussion
+                </button>
+              </form>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- MENTORSHIP PROGRAM PAGE -->
+        <section id="sec-mentorship" class="page-section">
+          <div class="mentorship-header">
+            <h2>Mentorship Program</h2>
+            <p>Connect with experienced alumni for career guidance and professional development.</p>
+          </div>
+
+          <!-- Sub-navigation Tabs -->
+          <div class="mentorship-tabs-bar">
+            <button class="mentorship-tab-btn active" onclick="switchMentorshipSubTab('find', this)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              Find Mentor
+            </button>
+            <button class="mentorship-tab-btn" onclick="switchMentorshipSubTab('sessions', this)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <path d="M16 2v4" />
+                <path d="M8 2v4" />
+                <path d="M3 10h18" />
+              </svg>
+              My Sessions
+            </button>
+            <button class="mentorship-tab-btn" onclick="switchMentorshipSubTab('requests', this)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+              Requests
+            </button>
+            <button class="mentorship-tab-btn" onclick="switchMentorshipSubTab('become', this)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <line x1="19" y1="8" x2="19" y2="14" />
+                <line x1="16" y1="11" x2="22" y2="11" />
+              </svg>
+              Become Mentor
+            </button>
+          </div>
+
+          <!-- Sub-view 1: Find Mentor -->
+          <div id="mentorship-sub-find" class="mentorship-subview active">
+            <div class="filter-card">
+              <div class="filter-top-row">
+                <div class="search-input-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                  <input type="text" placeholder="Search by expertise, company, or name...">
+                </div>
+                <button class="btn-more-filters">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                  </svg>
+                  Filters
+                </button>
+              </div>
+            </div>
+
+            <div class="mentor-grid">
+              <!-- Mentor Card 1: Sarah Johnson -->
+              <div class="mentor-card">
+                <div class="mentor-profile-header">
+                  <div class="mentor-avatar-wrap">
+                    <svg width="32" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="1.5">
+                      <rect x="3" y="3" width="18" height="18" rx="2" />
+                      <circle cx="8.5" cy="8.5" r="1.5" />
+                      <polyline points="21 15 16 10 5 21" />
+                    </svg>
+                  </div>
+                  <div class="mentor-title-info">
+                    <div class="mentor-name">Sarah Johnson</div>
+                    <div class="mentor-role">Senior Software Engineer</div>
+                    <div class="mentor-company">Tech Corp</div>
+                    <div class="mentor-rating-row">
+                      <span class="mentor-rating-star">★</span> 4.9 <span
+                        style="font-weight:400; color:var(--text-muted);">(23 sessions)</span>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="mentor-bio">
+                  Passionate about helping new developers navigate their career path. I've mentored 20+ professionals
+                  and love sharing insights about tech industry trends.
+                </p>
+
+                <div class="mentor-meta-list">
+                  <div class="mentor-meta-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="2" y="7" width="20" height="14" rx="2" />
+                      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                    </svg>
+                    8 years experience
+                  </div>
+                  <div class="mentor-meta-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                      <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                    </svg>
+                    Computer Science • Class of 2018
+                  </div>
+                  <div class="mentor-meta-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10" />
+                      <polyline points="12 6 12 12 16 14" />
+                    </svg>
+                    Available: Weekday evenings
+                  </div>
+                </div>
+
+                <div class="mentor-expertise-section">
+                  <div class="mentor-expertise-label">Expertise:</div>
+                  <div class="skills-tags-wrap">
+                    <span class="skill-pill">React</span>
+                    <span class="skill-pill">Node.js</span>
+                    <span class="skill-pill">Career Development</span>
+                    <span class="skill-pill">Leadership</span>
+                  </div>
+                </div>
+
+                <div class="mentor-actions-row">
+                  <button class="btn-mentor-request">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                    </svg>
+                    Request Mentorship
+                  </button>
+                  <button class="btn-mentor-profile">View Profile</button>
+                </div>
+              </div>
+
+              <!-- Mentor Card 2: Michael Chen -->
+              <div class="mentor-card">
+                <div class="mentor-profile-header">
+                  <div class="mentor-avatar-wrap">
+                    <img
+                      src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80"
+                      alt="Michael Chen">
+                  </div>
+                  <div class="mentor-title-info">
+                    <div class="mentor-name">Michael Chen</div>
+                    <div class="mentor-role">Product Manager</div>
+                    <div class="mentor-company">StartupXYZ</div>
+                    <div class="mentor-rating-row">
+                      <span class="mentor-rating-star">★</span> 4.8 <span
+                        style="font-weight:400; color:var(--text-muted);">(18 sessions)</span>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="mentor-bio">
+                  Former consultant turned product manager. I help professionals transition into product roles and
+                  navigate startup environments.
+                </p>
+
+                <div class="mentor-meta-list">
+                  <div class="mentor-meta-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="2" y="7" width="20" height="14" rx="2" />
+                      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                    </svg>
+                    6 years experience
+                  </div>
+                  <div class="mentor-meta-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                      <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                    </svg>
+                    Business Administration • Class of 2020
+                  </div>
+                  <div class="mentor-meta-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10" />
+                      <polyline points="12 6 12 12 16 14" />
+                    </svg>
+                    Available: Flexible
+                  </div>
+                </div>
+
+                <div class="mentor-expertise-section">
+                  <div class="mentor-expertise-label">Expertise:</div>
+                  <div class="skills-tags-wrap">
+                    <span class="skill-pill">Product Strategy</span>
+                    <span class="skill-pill">Analytics</span>
+                    <span class="skill-pill">Startup Growth</span>
+                    <span class="skill-pill">Team Management</span>
+                  </div>
+                </div>
+
+                <div class="mentor-actions-row">
+                  <button class="btn-mentor-request">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                    </svg>
+                    Request Mentorship
+                  </button>
+                  <button class="btn-mentor-profile">View Profile</button>
+                </div>
+              </div>
+
+              <!-- Mentor Card 3: David Park -->
+              <div class="mentor-card">
+                <div class="mentor-profile-header">
+                  <div class="mentor-avatar-wrap">
+                    <img
+                      src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&auto=format&fit=crop&q=80"
+                      alt="David Park">
+                  </div>
+                  <div class="mentor-title-info">
+                    <div class="mentor-name">David Park</div>
+                    <div class="mentor-role">Engineering Manager</div>
+                    <div class="mentor-company">AutoTech Industries</div>
+                    <div class="mentor-rating-row">
+                      <span class="mentor-rating-star">★</span> 5.0 <span
+                        style="font-weight:400; color:var(--text-muted);">(31 sessions)</span>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="mentor-bio">
+                  Experienced engineering manager with a focus on career development and technical leadership. Happy to
+                  help with engineering challenges.
+                </p>
+
+                <div class="mentor-meta-list">
+                  <div class="mentor-meta-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="2" y="7" width="20" height="14" rx="2" />
+                      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                    </svg>
+                    10 years experience
+                  </div>
+                  <div class="mentor-meta-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                      <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                    </svg>
+                    Mechanical Engineering • Class of 2017
+                  </div>
+                  <div class="mentor-meta-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10" />
+                      <polyline points="12 6 12 12 16 14" />
+                    </svg>
+                    Available: Weekend mornings
+                  </div>
+                </div>
+
+                <div class="mentor-expertise-section">
+                  <div class="mentor-expertise-label">Expertise:</div>
+                  <div class="skills-tags-wrap">
+                    <span class="skill-pill">CAD Design</span>
+                    <span class="skill-pill">Project Management</span>
+                    <span class="skill-pill">Manufacturing</span>
+                  </div>
+                </div>
+
+                <div class="mentor-actions-row">
+                  <button class="btn-mentor-request">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                    </svg>
+                    Request Mentorship
+                  </button>
+                  <button class="btn-mentor-profile">View Profile</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-view 2: My Sessions -->
+          <div id="mentorship-sub-sessions" class="mentorship-subview">
+            <div class="mentorship-card-container">
+              <h3 class="mentorship-container-title">Upcoming Sessions</h3>
+
+              <!-- Session 1 -->
+              <div class="session-item-card">
+                <div class="session-item-header">
+                  <div class="session-item-title">Resume review and interview prep</div>
+                  <span class="badge-call-type">Video Call</span>
+                </div>
+                <div class="session-item-with">with Sarah Johnson</div>
+                <div class="session-meta-row">
+                  <div class="event-meta-grid-item">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="4" width="18" height="18" rx="2" />
+                      <path d="M16 2v4" />
+                      <path d="M8 2v4" />
+                      <path d="M3 10h18" />
+                    </svg>
+                    1/15/2025
+                  </div>
+                  <div class="event-meta-grid-item">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10" />
+                      <polyline points="12 6 12 12 16 14" />
+                    </svg>
+                    7:00 PM (1 hour)
+                  </div>
+                </div>
+                <div class="event-actions-bottom">
+                  <button class="btn-event-light">Reschedule</button>
+                  <button class="btn-event-light">Cancel</button>
+                  <button class="btn-event-dark">Join Session</button>
+                </div>
+              </div>
+
+              <!-- Session 2 -->
+              <div class="session-item-card">
+                <div class="session-item-header">
+                  <div class="session-item-title">Product roadmap planning</div>
+                  <span class="badge-call-type">In-person</span>
+                </div>
+                <div class="session-item-with">with Michael Chen</div>
+                <div class="session-meta-row">
+                  <div class="event-meta-grid-item">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="4" width="18" height="18" rx="2" />
+                      <path d="M16 2v4" />
+                      <path d="M8 2v4" />
+                      <path d="M3 10h18" />
+                    </svg>
+                    1/18/2025
+                  </div>
+                  <div class="event-meta-grid-item">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10" />
+                      <polyline points="12 6 12 12 16 14" />
+                    </svg>
+                    2:00 PM (45 minutes)
+                  </div>
+                </div>
+                <div class="event-actions-bottom">
+                  <button class="btn-event-light">Reschedule</button>
+                  <button class="btn-event-light">Cancel</button>
+                  <button class="btn-event-dark">Join Session</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-view 3: Requests -->
+          <div id="mentorship-sub-requests" class="mentorship-subview">
+            <!-- Request 1 -->
+            <div class="comm-card">
+              <div class="comm-card-title-row">
+                <div>
+                  <div class="comm-card-title">Career transition to tech</div>
+                  <div style="font-size:13px; color:var(--text-muted); margin-top:2px;">Request to Sarah Johnson from
+                    Alex Kim</div>
+                </div>
+                <span class="badge-req-pending">Pending</span>
+              </div>
+              <div class="comm-card-body" style="margin-top:12px;">
+                Hi Sarah, I'm looking to transition from finance to software development and would love your guidance on
+                the best path forward.
+              </div>
+              <div class="comm-card-footer">
+                <div class="comm-meta-left">
+                  <span>Requested on 1/10/2025</span>
+                </div>
+              </div>
+              <div class="comm-actions-row" style="justify-content: flex-end;">
+                <button class="btn-event-light" style="display:inline-flex; align-items:center; gap:6px;">
+                  <span>✕</span> Decline
+                </button>
+                <button class="btn-event-dark" style="display:inline-flex; align-items:center; gap:6px;">
+                  <span>✓</span> Accept
+                </button>
+              </div>
+            </div>
+
+            <!-- Request 2 -->
+            <div class="comm-card">
+              <div class="comm-card-title-row">
+                <div>
+                  <div class="comm-card-title">Product management skills</div>
+                  <div style="font-size:13px; color:var(--text-muted); margin-top:2px;">Request to Michael Chen from
+                    Jessica Liu</div>
+                </div>
+                <span class="badge-req-accepted">Accepted</span>
+              </div>
+              <div class="comm-card-body" style="margin-top:12px;">
+                I'm interested in moving into product management and would appreciate insights about the role and
+                required skills.
+              </div>
+              <div class="comm-card-footer">
+                <div class="comm-meta-left">
+                  <span>Requested on 1/8/2025</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-view 4: Become Mentor -->
+          <div id="mentorship-sub-become" class="mentorship-subview">
+            <div class="comm-form-card">
+              <h3>Become a Mentor</h3>
+              <p style="font-size:14px; color:var(--text-muted); margin-bottom:24px; line-height:1.5;">
+                Share your experience and help fellow alumni grow in their careers. Fill out the form below to join our
+                mentorship program as a mentor.
+              </p>
+              <form onsubmit="event.preventDefault(); alert('Mentorship application submitted!');">
+                <div class="form-row-2col">
+                  <div class="form-group">
+                    <label>Areas of Expertise</label>
+                    <div class="input-icon-wrap">
+                      <input type="text" placeholder="e.g., Software Engineering, Marketing" required>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label>Years of Experience</label>
+                    <div class="input-icon-wrap">
+                      <input type="number" placeholder="e.g., 5" required>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-row-2col">
+                  <div class="form-group">
+                    <label>Availability</label>
+                    <div class="input-icon-wrap">
+                      <select required>
+                        <option value="">Select availability</option>
+                        <option value="Weekday evenings">Weekday evenings</option>
+                        <option value="Weekend mornings">Weekend mornings</option>
+                        <option value="Flexible">Flexible</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label>Preferred Session Duration</label>
+                    <div class="input-icon-wrap">
+                      <select required>
+                        <option value="">Select duration</option>
+                        <option value="30 mins">30 minutes</option>
+                        <option value="45 mins">45 minutes</option>
+                        <option value="1 hour">1 hour</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Mentor Bio</label>
+                  <textarea
+                    placeholder="Tell potential mentees about your background, experience, and what you can help them with..."
+                    required></textarea>
+                </div>
+                <button type="submit" class="btn-comm-submit">
+                  <span style="font-weight:700; font-size:16px;">+</span> Apply to Become Mentor
+                </button>
+              </form>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- DONATION TRACKING PAGE -->
+        <section id="sec-donations" class="page-section">
+          <div class="donations-header">
+            <h2>Donation Tracking</h2>
+            <p>Support your alma mater and track fundraising progress.</p>
+          </div>
+
+          <!-- Sub-navigation Tabs -->
+          <div class="donations-tabs-bar">
+            <button class="donations-tab-btn active" onclick="switchDonationsSubTab('overview', this)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                <polyline points="17 6 23 6 23 12" />
+              </svg>
+              Overview
+            </button>
+            <button class="donations-tab-btn" onclick="switchDonationsSubTab('campaigns', this)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <circle cx="12" cy="12" r="6" />
+                <circle cx="12" cy="12" r="2" />
+              </svg>
+              Campaigns
+            </button>
+            <button class="donations-tab-btn" onclick="switchDonationsSubTab('make', this)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+              </svg>
+              Make Donation
+            </button>
+            <button class="donations-tab-btn" onclick="switchDonationsSubTab('leaderboard', this)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                <path d="M4 22h16" />
+                <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+                <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+                <path d="M18 2H6v7a6 6 0 0 0 12 0V2z" />
+              </svg>
+              Leaderboard
+            </button>
+          </div>
+
+          <!-- Sub-view 1: Overview -->
+          <div id="donations-sub-overview" class="donations-subview active">
+            <!-- Metric Cards -->
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-main">
+                  <span class="stat-title">Total Raised</span>
+                  <span class="stat-value">₹145,000</span>
+                  <span class="stat-pill">73% of goal</span>
+                </div>
+                <div class="stat-icon-box">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="1" x2="12" y2="23" />
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                  </svg>
+                </div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-main">
+                  <span class="stat-title">Total Donors</span>
+                  <span class="stat-value">312</span>
+                  <span class="stat-pill">+15% this month</span>
+                </div>
+                <div class="stat-icon-box">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                  </svg>
+                </div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-main">
+                  <span class="stat-title">Average Donation</span>
+                  <span class="stat-value">₹13,200</span>
+                  <span class="stat-pill">+8% from last month</span>
+                </div>
+                <div class="stat-icon-box">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                      d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                  </svg>
+                </div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-main">
+                  <span class="stat-title">This Month</span>
+                  <span class="stat-value">₹12,450</span>
+                  <span class="stat-pill">+28%</span>
+                </div>
+                <div class="stat-icon-box">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                    <polyline points="17 6 23 6 23 12" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Grid: Goal Progress & Recent Donations -->
+            <div class="dashboard-body-grid">
+              <div class="dashboard-panel">
+                <h3 class="panel-title">Fundraising Goal Progress</h3>
+                <div
+                  style="display:flex; justify-content:space-between; font-size:14px; font-weight:600; color:var(--ink); margin-bottom:6px;">
+                  <span>Annual Goal: ₹200,000</span>
+                  <span>₹145,000</span>
+                </div>
+                <div class="progress-bar-container">
+                  <div class="progress-bar-fill" style="width: 72.5%;"></div>
+                </div>
+                <p style="font-size:13px; color:var(--text-muted); text-align:center; margin-top:16px;">
+                  ₹55,000 remaining to reach goal
+                </p>
+              </div>
+
+              <div class="dashboard-panel">
+                <h3 class="panel-title">Recent Donations</h3>
+                <div class="activity-feed">
+                  <div class="leaderboard-item"
+                    style="border:none; padding:8px 0; border-bottom:1px solid var(--border);">
+                    <div>
+                      <div class="donor-details-title">Sarah Johnson</div>
+                      <div class="donor-details-sub">Student Scholarship Fund</div>
+                    </div>
+                    <div class="donor-amount-total">
+                      <div class="donor-amount-val">₹1,000</div>
+                      <div class="donor-amount-lbl">1/12/2025</div>
+                    </div>
+                  </div>
+
+                  <div class="leaderboard-item"
+                    style="border:none; padding:8px 0; border-bottom:1px solid var(--border);">
+                    <div>
+                      <div class="donor-details-title">Anonymous</div>
+                      <div class="donor-details-sub">New Library Construction</div>
+                    </div>
+                    <div class="donor-amount-total">
+                      <div class="donor-amount-val">₹500</div>
+                      <div class="donor-amount-lbl">1/11/2025</div>
+                    </div>
+                  </div>
+
+                  <div class="leaderboard-item"
+                    style="border:none; padding:8px 0; border-bottom:1px solid var(--border);">
+                    <div>
+                      <div class="donor-details-title">Michael Chen</div>
+                      <div class="donor-details-sub">Research Equipment Fund</div>
+                    </div>
+                    <div class="donor-amount-total">
+                      <div class="donor-amount-val">₹750</div>
+                      <div class="donor-amount-lbl">1/10/2025</div>
+                    </div>
+                  </div>
+
+                  <div class="leaderboard-item" style="border:none; padding:8px 0;">
+                    <div>
+                      <div class="donor-details-title">Emily Rodriguez</div>
+                      <div class="donor-details-sub">General Fund</div>
+                    </div>
+                    <div class="donor-amount-total">
+                      <div class="donor-amount-val">₹250</div>
+                      <div class="donor-amount-lbl">1/9/2025</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-view 2: Campaigns -->
+          <div id="donations-sub-campaigns" class="donations-subview">
+            <div class="mentor-grid">
+              <!-- Campaign 1 -->
+              <div class="mentor-card">
+                <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=600&auto=format&fit=crop&q=80"
+                  alt="New Library Construction" class="event-card-img">
+                <div class="event-top-bar" style="margin-top:12px;">
+                  <div class="event-mgmt-title">New Library Construction</div>
+                  <span class="badge-category">Infrastructure</span>
+                </div>
+                <p class="event-mgmt-desc">
+                  Help us build a state-of-the-art library facility for current and future students.
+                </p>
+                <div
+                  style="display:flex; justify-content:space-between; font-size:13px; font-weight:600; color:var(--ink);">
+                  <span>Progress</span>
+                  <span>57%</span>
+                </div>
+                <div class="progress-bar-container">
+                  <div class="progress-bar-fill" style="width: 57%;"></div>
+                </div>
+                <div
+                  style="display:flex; justify-content:space-between; font-size:13px; color:var(--text-muted); margin-bottom:16px;">
+                  <span>₹287,000 raised</span>
+                  <span>₹500,000 goal</span>
+                </div>
+                <div class="event-meta-grid" style="margin-bottom:20px;">
+                  <div class="event-meta-grid-item">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                      <circle cx="9" cy="7" r="4" />
+                    </svg>
+                    156 donors
+                  </div>
+                  <div class="event-meta-grid-item">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="4" width="18" height="18" rx="2" />
+                      <path d="M16 2v4" />
+                      <path d="M8 2v4" />
+                      <path d="M3 10h18" />
+                    </svg>
+                    Ends 6/30/2025
+                  </div>
+                </div>
+                <button class="btn-event-dark" style="width:100%; justify-content:center;"
+                  onclick="switchDonationsSubTab('make')">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                      d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                  </svg>
+                  Donate Now
+                </button>
+              </div>
+
+              <!-- Campaign 2 -->
+              <div class="mentor-card">
+                <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?w=600&auto=format&fit=crop&q=80"
+                  alt="Student Scholarship Fund" class="event-card-img">
+                <div class="event-top-bar" style="margin-top:12px;">
+                  <div class="event-mgmt-title">Student Scholarship Fund</div>
+                  <span class="badge-category">Education</span>
+                </div>
+                <p class="event-mgmt-desc">
+                  Support deserving students with financial assistance for their education.
+                </p>
+                <div
+                  style="display:flex; justify-content:space-between; font-size:13px; font-weight:600; color:var(--ink);">
+                  <span>Progress</span>
+                  <span>74%</span>
+                </div>
+                <div class="progress-bar-container">
+                  <div class="progress-bar-fill" style="width: 74%;"></div>
+                </div>
+                <div
+                  style="display:flex; justify-content:space-between; font-size:13px; color:var(--text-muted); margin-bottom:16px;">
+                  <span>₹73,500 raised</span>
+                  <span>₹100,000 goal</span>
+                </div>
+                <div class="event-meta-grid" style="margin-bottom:20px;">
+                  <div class="event-meta-grid-item">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                      <circle cx="9" cy="7" r="4" />
+                    </svg>
+                    89 donors
+                  </div>
+                  <div class="event-meta-grid-item">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="4" width="18" height="18" rx="2" />
+                      <path d="M16 2v4" />
+                      <path d="M8 2v4" />
+                      <path d="M3 10h18" />
+                    </svg>
+                    Ends 5/15/2025
+                  </div>
+                </div>
+                <button class="btn-event-dark" style="width:100%; justify-content:center;"
+                  onclick="switchDonationsSubTab('make')">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                      d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                  </svg>
+                  Donate Now
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-view 3: Make Donation -->
+          <div id="donations-sub-make" class="donations-subview">
+            <div class="comm-form-card">
+              <h3>Make a Donation</h3>
+              <form onsubmit="event.preventDefault(); alert('Thank you for your generous donation!');">
+                <div class="form-group">
+                  <label>Donation Amount</label>
+                  <div class="donation-presets-grid">
+                    <button type="button" class="btn-preset-amount" onclick="selectPresetAmount(25, this)">₹100</button>
+                    <button type="button" class="btn-preset-amount" onclick="selectPresetAmount(50, this)">₹250</button>
+                    <button type="button" class="btn-preset-amount active"
+                      onclick="selectPresetAmount(100, this)">₹500</button>
+                    <button type="button" class="btn-preset-amount"
+                      onclick="selectPresetAmount(250, this)">₹1,000</button>
+                  </div>
+                  <div class="input-icon-wrap">
+                    <input type="number" id="custom-donation-amount" placeholder="Custom amount" value="100" required>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label>Donation Purpose</label>
+                  <div class="input-icon-wrap">
+                    <select required>
+                      <option value="">Select purpose</option>
+                      <option value="General Fund">General Fund</option>
+                      <option value="Student Scholarship Fund">Student Scholarship Fund</option>
+                      <option value="New Library Construction">New Library Construction</option>
+                      <option value="Research Equipment Fund">Research Equipment Fund</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label>Personal Message (Optional)</label>
+                  <textarea placeholder="Share why you're donating or leave a message for the community..."></textarea>
+                </div>
+
+                <div style="margin-bottom:24px;">
+                  <label class="checkbox-group">
+                    <input type="checkbox">
+                    Make this donation anonymous
+                  </label>
+                  <label class="checkbox-group">
+                    <input type="checkbox">
+                    Make this a monthly recurring donation
+                  </label>
+                </div>
+
+                <h3 style="margin-top:28px; padding-top:20px; border-top:1px solid var(--border);">Payment Information
+                </h3>
+
+                <div class="form-row-2col">
+                  <div class="form-group">
+                    <label>First Name</label>
+                    <div class="input-icon-wrap">
+                      <input type="text" placeholder="First name" required>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label>Last Name</label>
+                    <div class="input-icon-wrap">
+                      <input type="text" placeholder="Last name" required>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label>Email Address</label>
+                  <div class="input-icon-wrap">
+                    <input type="email" placeholder="your@email.com" required>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label>Card Number</label>
+                  <div class="input-icon-wrap">
+                    <input type="text" placeholder="1234 5678 9012 3456" required>
+                  </div>
+                </div>
+
+                <div class="form-row-2col">
+                  <div class="form-group">
+                    <label>Expiry Date</label>
+                    <div class="input-icon-wrap">
+                      <input type="text" placeholder="MM/YY" required>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label>CVV</label>
+                    <div class="input-icon-wrap">
+                      <input type="password" placeholder="123" maxlength="4" required>
+                    </div>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn-event-dark"
+                  style="width:100%; justify-content:center; padding:12px; margin-top:10px;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                      d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                  </svg>
+                  Donate
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Sub-view 4: Leaderboard -->
+          <div id="donations-sub-leaderboard" class="donations-subview">
+            <div class="mentorship-card-container">
+              <h3 class="mentorship-container-title">Top Donors</h3>
+              <div class="leaderboard-list">
+                <!-- Rank 1 -->
+                <div class="leaderboard-item">
+                  <div class="leaderboard-left">
+                    <div class="rank-badge">#1</div>
+                    <div>
+                      <div class="donor-details-title">David Park</div>
+                      <div class="donor-details-sub">3 donations</div>
+                    </div>
+                  </div>
+                  <div class="donor-amount-total">
+                    <div class="donor-amount-val">₹5,000</div>
+                    <div class="donor-amount-lbl">Total donated</div>
+                  </div>
+                </div>
+
+                <!-- Rank 2 -->
+                <div class="leaderboard-item">
+                  <div class="leaderboard-left">
+                    <div class="rank-badge">#2</div>
+                    <div>
+                      <div class="donor-details-title">Sarah Johnson</div>
+                      <div class="donor-details-sub">5 donations</div>
+                    </div>
+                  </div>
+                  <div class="donor-amount-total">
+                    <div class="donor-amount-val">₹3,500</div>
+                    <div class="donor-amount-lbl">Total donated</div>
+                  </div>
+                </div>
+
+                <!-- Rank 3 -->
+                <div class="leaderboard-item">
+                  <div class="leaderboard-left">
+                    <div class="rank-badge">#3</div>
+                    <div>
+                      <div class="donor-details-title">Michael Chen</div>
+                      <div class="donor-details-sub">4 donations</div>
+                    </div>
+                  </div>
+                  <div class="donor-amount-total">
+                    <div class="donor-amount-val">₹2,750</div>
+                    <div class="donor-amount-lbl">Total donated</div>
+                  </div>
+                </div>
+
+                <!-- Rank 4 -->
+                <div class="leaderboard-item">
+                  <div class="leaderboard-left">
+                    <div class="rank-badge">#4</div>
+                    <div>
+                      <div class="donor-details-title">Anonymous</div>
+                      <div class="donor-details-sub">2 donations</div>
+                    </div>
+                  </div>
+                  <div class="donor-amount-total">
+                    <div class="donor-amount-val">₹2,500</div>
+                    <div class="donor-amount-lbl">Total donated</div>
+                  </div>
+                </div>
+
+                <!-- Rank 5 -->
+                <div class="leaderboard-item">
+                  <div class="leaderboard-left">
+                    <div class="rank-badge">#5</div>
+                    <div>
+                      <div class="donor-details-title">Emily Rodriguez</div>
+                      <div class="donor-details-sub">3 donations</div>
+                    </div>
+                  </div>
+                  <div class="donor-amount-total">
+                    <div class="donor-amount-val">₹1,850</div>
+                    <div class="donor-amount-lbl">Total donated</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- HELP CENTRE PAGE -->
+        <section id="sec-help" class="page-section">
+          <div class="help-header">
+            <h2>Help Centre</h2>
+            <p>Find answers, guides, and support for Alumni Connect.</p>
+          </div>
+
+          <!-- Search Bar -->
+          <div class="filter-card">
+            <div class="search-input-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="text" id="help-search" placeholder="Search help articles..." oninput="filterFaqs()">
+            </div>
+          </div>
+
+          <!-- Resource Cards 2x2 Grid -->
+          <div class="help-resources-grid">
+            <div class="help-resource-card" onclick="alert('Opening User Guide PDF...')">
+              <div class="help-card-icon-wrap">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                </svg>
+              </div>
+              <div class="help-card-content">
+                <div class="help-card-title-row">
+                  <span class="help-card-title">User Guide</span>
+                  <span class="badge-category">PDF</span>
+                </div>
+                <div class="help-card-desc">Complete documentation for all features</div>
+              </div>
+            </div>
+
+            <div class="help-resource-card" onclick="alert('Opening Video Tutorials...')">
+              <div class="help-card-icon-wrap">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="m22 8-6 4 6 4V8z" />
+                  <rect x="2" y="6" width="14" height="12" rx="2" />
+                </svg>
+              </div>
+              <div class="help-card-content">
+                <div class="help-card-title-row">
+                  <span class="help-card-title">Video Tutorials</span>
+                  <span class="badge-category">12 videos</span>
+                </div>
+                <div class="help-card-desc">Step-by-step walkthroughs for common tasks</div>
+              </div>
+            </div>
+
+            <div class="help-resource-card" onclick="alert('Connecting to Community Forum...')">
+              <div class="help-card-icon-wrap">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                </svg>
+              </div>
+              <div class="help-card-content">
+                <div class="help-card-title-row">
+                  <span class="help-card-title">Community Forum</span>
+                  <span class="badge-category">Online</span>
+                </div>
+                <div class="help-card-desc">Ask questions and share tips with other institutions</div>
+              </div>
+            </div>
+
+            <div class="help-resource-card" onclick="alert('Opening Email Support...')">
+              <div class="help-card-icon-wrap">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="m2 7 10 6 10-6" />
+                </svg>
+              </div>
+              <div class="help-card-content">
+                <div class="help-card-title-row">
+                  <span class="help-card-title">Email Support</span>
+                  <span class="badge-category">&lt; 24h</span>
+                </div>
+                <div class="help-card-desc">Contact our support team directly</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ Sections -->
+          <div id="faq-sections-list">
+            <!-- GETTING STARTED -->
+            <div class="faq-group">
+              <div class="faq-category-title">GETTING STARTED</div>
+              <div class="faq-group-card">
+                <div class="faq-item-row">
+                  <button class="faq-question-btn" onclick="toggleFaq(this)">
+                    <span>How do I add a new alumni record?</span>
+                    <svg class="faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2">
+                      <polyline points="9 18 15 12 9 6" />
+                    </svg>
+                  </button>
+                  <div class="faq-answer-body">
+                    Click on the "+ Add Alumni" button located at the bottom of the sidebar. Fill in the student's
+                    personal information, degree details, employment, and click submit.
+                  </div>
+                </div>
+
+                <div class="faq-item-row">
+                  <button class="faq-question-btn" onclick="toggleFaq(this)">
+                    <span>How do I import alumni data in bulk?</span>
+                    <svg class="faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2">
+                      <polyline points="9 18 15 12 9 6" />
+                    </svg>
+                  </button>
+                  <div class="faq-answer-body">
+                    Navigate to Settings > Data Import. Upload your CSV or Excel file following our sample template to
+                    process records simultaneously.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- EVENTS -->
+            <div class="faq-group">
+              <div class="faq-category-title">EVENTS</div>
+              <div class="faq-group-card">
+                <div class="faq-item-row">
+                  <button class="faq-question-btn" onclick="toggleFaq(this)">
+                    <span>How do I create an event and send invitations?</span>
+                    <svg class="faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2">
+                      <polyline points="9 18 15 12 9 6" />
+                    </svg>
+                  </button>
+                  <div class="faq-answer-body">
+                    Open the Events section and click "+ Create Event". Enter date, time, location, and capacity, then
+                    use "Send Reminder" to trigger direct emails to members.
+                  </div>
+                </div>
+
+                <div class="faq-item-row">
+                  <button class="faq-question-btn" onclick="toggleFaq(this)">
+                    <span>Can alumni RSVP through the platform?</span>
+                    <svg class="faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2">
+                      <polyline points="9 18 15 12 9 6" />
+                    </svg>
+                  </button>
+                  <div class="faq-answer-body">
+                    Yes! Alumni can log in and click "Join Event" or RSVP via invitation emails. Attendance stats update
+                    live in your dashboard.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- MENTORSHIP -->
+            <div class="faq-group">
+              <div class="faq-category-title">MENTORSHIP</div>
+              <div class="faq-group-card">
+                <div class="faq-item-row">
+                  <button class="faq-question-btn" onclick="toggleFaq(this)">
+                    <span>How are mentor-mentee matches created?</span>
+                    <svg class="faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2">
+                      <polyline points="9 18 15 12 9 6" />
+                    </svg>
+                  </button>
+                  <div class="faq-answer-body">
+                    Mentees can search mentors by domain expertise or degree and click "Request Mentorship". The mentor
+                    receives a notification in their "Requests" sub-tab to accept or decline.
+                  </div>
+                </div>
+
+                <div class="faq-item-row">
+                  <button class="faq-question-btn" onclick="toggleFaq(this)">
+                    <span>How do I track mentorship progress?</span>
+                    <svg class="faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2">
+                      <polyline points="9 18 15 12 9 6" />
+                    </svg>
+                  </button>
+                  <div class="faq-answer-body">
+                    Head to Mentorship > My Sessions to see upcoming calls, manage meeting schedules, or directly join
+                    virtual session links.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- DONATIONS -->
+            <div class="faq-group">
+              <div class="faq-category-title">DONATIONS</div>
+              <div class="faq-group-card">
+                <div class="faq-item-row">
+                  <button class="faq-question-btn" onclick="toggleFaq(this)">
+                    <span>What payment methods are supported?</span>
+                    <svg class="faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2">
+                      <polyline points="9 18 15 12 9 6" />
+                    </svg>
+                  </button>
+                  <div class="faq-answer-body">
+                    We support major credit/debit cards (Visa, MasterCard, Amex), recurring monthly billing, and direct
+                    bank transfers.
+                  </div>
+                </div>
+
+                <div class="faq-item-row">
+                  <button class="faq-question-btn" onclick="toggleFaq(this)">
+                    <span>How do I generate a donation report?</span>
+                    <svg class="faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2">
+                      <polyline points="9 18 15 12 9 6" />
+                    </svg>
+                  </button>
+                  <div class="faq-answer-body">
+                    Go to Donations > Overview and select your desired date range to download financial CSV reports and
+                    donor receipts.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ACCOUNT & ACCESS -->
+            <div class="faq-group">
+              <div class="faq-category-title">ACCOUNT & ACCESS</div>
+              <div class="faq-group-card">
+                <div class="faq-item-row">
+                  <button class="faq-question-btn" onclick="toggleFaq(this)">
+                    <span>How do I reset a user's password?</span>
+                    <svg class="faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2">
+                      <polyline points="9 18 15 12 9 6" />
+                    </svg>
+                  </button>
+                  <div class="faq-answer-body">
+                    Admins can go to Settings > User Accounts, select the target user, and click "Send Password Reset
+                    Link".
+                  </div>
+                </div>
+
+                <div class="faq-item-row">
+                  <button class="faq-question-btn" onclick="toggleFaq(this)">
+                    <span>Can I set different permission levels?</span>
+                    <svg class="faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2">
+                      <polyline points="9 18 15 12 9 6" />
+                    </svg>
+                  </button>
+                  <div class="faq-answer-body">
+                    Yes, configure custom roles (Admin, Manager, Viewer) with distinct access controls under System
+                    Settings.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Support Banner -->
+          <div class="still-need-help-card">
+            <h3>Still need help?</h3>
+            <p>Our support team is available Monday–Friday, 9am–5pm.</p>
+          </div>
+        </section>
+
+        <!-- SETTINGS PAGE -->
+        <section id="sec-settings" class="page-section">
+          <div class="settings-header">
+            <h2>Settings</h2>
+            <p>Manage your preferences and review platform policies.</p>
+          </div>
+
+          <div class="settings-layout">
+            <!-- Left Sub-navigation Menu -->
+            <div class="settings-nav">
+              <button class="settings-tab-btn active" onclick="switchSettingsSubTab('language', this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="2" y1="12" x2="22" y2="12" />
+                  <path
+                    d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg>
+                Language
+              </button>
+              <button class="settings-tab-btn" onclick="switchSettingsSubTab('terms', this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" y1="13" x2="8" y2="13" />
+                  <line x1="16" y1="17" x2="8" y2="17" />
+                  <polyline points="10 9 9 9 8 9" />
+                </svg>
+                Terms of Use
+              </button>
+              <button class="settings-tab-btn" onclick="switchSettingsSubTab('privacy', this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+                Privacy Policy
+              </button>
+            </div>
+
+            <!-- Right Settings Panels -->
+            <div class="settings-content-panel">
+
+              <!-- Sub-view 1: Language -->
+              <div id="settings-sub-language" class="settings-subview active">
+                <div class="settings-panel-title">Language</div>
+                <div class="settings-panel-sub">Choose your preferred display language for the platform interface.</div>
+
+                <div class="language-grid">
+                  <div class="language-card selected" onclick="selectLanguage(this)">
+                    <div>
+                      <div class="lang-name">English</div>
+                      <div class="lang-country">United States</div>
+                    </div>
+                    <div class="lang-check">✓</div>
+                  </div>
+
+                  <div class="language-card" onclick="selectLanguage(this)">
+                    <div>
+                      <div class="lang-name">English</div>
+                      <div class="lang-country">United Kingdom</div>
+                    </div>
+                    <div class="lang-check" style="display:none;">✓</div>
+                  </div>
+
+                  <div class="language-card" onclick="selectLanguage(this)">
+                    <div>
+                      <div class="lang-name">Français</div>
+                      <div class="lang-country">France</div>
+                    </div>
+                    <div class="lang-check" style="display:none;">✓</div>
+                  </div>
+
+                  <div class="language-card" onclick="selectLanguage(this)">
+                    <div>
+                      <div class="lang-name">Español</div>
+                      <div class="lang-country">España</div>
+                    </div>
+                    <div class="lang-check" style="display:none;">✓</div>
+                  </div>
+
+                  <div class="language-card" onclick="selectLanguage(this)">
+                    <div>
+                      <div class="lang-name">Deutsch</div>
+                      <div class="lang-country">Deutschland</div>
+                    </div>
+                    <div class="lang-check" style="display:none;">✓</div>
+                  </div>
+
+                  <div class="language-card" onclick="selectLanguage(this)">
+                    <div>
+                      <div class="lang-name">Português</div>
+                      <div class="lang-country">Brasil</div>
+                    </div>
+                    <div class="lang-check" style="display:none;">✓</div>
+                  </div>
+
+                  <div class="language-card" onclick="selectLanguage(this)">
+                    <div>
+                      <div class="lang-name">العربية</div>
+                      <div class="lang-country">عربي</div>
+                    </div>
+                    <div class="lang-check" style="display:none;">✓</div>
+                  </div>
+
+                  <div class="language-card" onclick="selectLanguage(this)">
+                    <div>
+                      <div class="lang-name">中文</div>
+                      <div class="lang-country">简体</div>
+                    </div>
+                    <div class="lang-check" style="display:none;">✓</div>
+                  </div>
+                </div>
+
+                <p style="font-size:12.5px; color:var(--text-muted); line-height:1.5;">
+                  Language preference affects the interface. Content submitted by users may remain in its original
+                  language.
+                </p>
+              </div>
+
+              <!-- Sub-view 2: Terms of Use -->
+              <div id="settings-sub-terms" class="settings-subview">
+                <div class="settings-panel-title">Terms of Use</div>
+                <div class="settings-panel-sub">Review the terms and conditions governing your use of Alumni Connect.
+                </div>
+
+                <div class="terms-box">
+                  <h4>1. Acceptance of Terms</h4>
+                  <p style="margin-bottom:16px;">
+                    By accessing or using Alumni Connect, you agree to be bound by these Terms of Use and all applicable
+                    laws and regulations. If you do not agree, you are prohibited from using or accessing this platform.
+                  </p>
+
+                  <h4>2. Use of the Platform</h4>
+                  <p>
+                    Alumni Connect is intended for use by authorized alumni, students, faculty, administrators, and
+                    institutional partners. You agree to use the platform only for lawful purposes and in a manner that
+                    does not infringe the rights of others.
+                  </p>
+                </div>
+
+                <div class="terms-bottom-row">
+                  <button class="btn-event-light" onclick="alert('Downloading Terms of Use PDF...')">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                      <polyline points="14 2 14 8 20 8" />
+                      <line x1="12" y1="18" x2="12" y2="12" />
+                      <polyline points="9 15 12 18 15 15" />
+                    </svg>
+                    Download PDF
+                  </button>
+                  <span class="terms-date-text">Last updated July 16, 2026</span>
+                </div>
+              </div>
+
+              <!-- Sub-view 3: Privacy Policy -->
+              <div id="settings-sub-privacy" class="settings-subview">
+                <div class="settings-panel-title">Privacy Policy</div>
+                <div class="settings-panel-sub">Manage how your personal data is used, shared, and displayed.</div>
+
+                <div class="setting-toggle-card">
+                  <!-- Toggle 1 -->
+                  <div class="setting-toggle-row">
+                    <div class="setting-toggle-info">
+                      <span class="setting-toggle-title">Public profile</span>
+                      <span class="setting-toggle-desc">Allow other alumni and students to view your profile</span>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" checked>
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+
+                  <!-- Toggle 2 -->
+                  <div class="setting-toggle-row">
+                    <div class="setting-toggle-info">
+                      <span class="setting-toggle-title">Show email address</span>
+                      <span class="setting-toggle-desc">Display your email on your public profile</span>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox">
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+
+                  <!-- Toggle 3 -->
+                  <div class="setting-toggle-row">
+                    <div class="setting-toggle-info">
+                      <span class="setting-toggle-title">Show phone number</span>
+                      <span class="setting-toggle-desc">Display your phone number on your public profile</span>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox">
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+
+                  <!-- Toggle 4 -->
+                  <div class="setting-toggle-row">
+                    <div class="setting-toggle-info">
+                      <span class="setting-toggle-title">Allow direct messages</span>
+                      <span class="setting-toggle-desc">Let other users send you messages through the platform</span>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" checked>
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+
+                  <!-- Toggle 5 -->
+                  <div class="setting-toggle-row">
+                    <div class="setting-toggle-info">
+                      <span class="setting-toggle-title">Share data with institutional partners</span>
+                      <span class="setting-toggle-desc">Allow trusted partner organisations to access anonymised
+                        data</span>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox">
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+
+                  <!-- Toggle 6 -->
+                  <div class="setting-toggle-row">
+                    <div class="setting-toggle-info">
+                      <span class="setting-toggle-title">Usage analytics</span>
+                      <span class="setting-toggle-desc">Help improve the platform by sharing anonymous usage data</span>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" checked>
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Help Float Icon -->
+  <div class="help-float" onclick="switchTab('help', document.querySelector('.nav-item[onclick*=\'help\']'))">?</div>
+
+  <script>
+    function logout() {
+      alert('Signed out successfully.');
+      location.reload();
+    }
+
+    function switchTab(tabId, el) {
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+
+      const target = document.getElementById(`sec-${tabId}`);
+      if (target) target.classList.add('active');
+      if (el) el.classList.add('active');
+    }
+
+    function switchCommSubTab(subTabId, el) {
+      document.querySelectorAll('.comm-subview').forEach(view => view.classList.remove('active'));
+      document.querySelectorAll('.comm-tab-btn').forEach(btn => btn.classList.remove('active'));
+
+      const target = document.getElementById(`comm-sub-${subTabId}`);
+      if (target) target.classList.add('active');
+      if (el) el.classList.add('active');
+    }
+
+    function switchMentorshipSubTab(subTabId, el) {
+      document.querySelectorAll('.mentorship-subview').forEach(view => view.classList.remove('active'));
+      document.querySelectorAll('.mentorship-tab-btn').forEach(btn => btn.classList.remove('active'));
+
+      const target = document.getElementById(`mentorship-sub-${subTabId}`);
+      if (target) target.classList.add('active');
+      if (el) el.classList.add('active');
+    }
+
+    function switchDonationsSubTab(subTabId, el) {
+      document.querySelectorAll('.donations-subview').forEach(view => view.classList.remove('active'));
+      document.querySelectorAll('.donations-tab-btn').forEach(btn => btn.classList.remove('active'));
+
+      const target = document.getElementById(`donations-sub-${subTabId}`);
+      if (target) target.classList.add('active');
+
+      if (el) {
+        el.classList.add('active');
+      } else {
+        const btn = Array.from(document.querySelectorAll('.donations-tab-btn')).find(b => b.textContent.toLowerCase().includes(subTabId));
+        if (btn) btn.classList.add('active');
+      }
+    }
+
+    function switchSettingsSubTab(subTabId, el) {
+      document.querySelectorAll('.settings-subview').forEach(view => view.classList.remove('active'));
+      document.querySelectorAll('.settings-tab-btn').forEach(btn => btn.classList.remove('active'));
+
+      const target = document.getElementById(`settings-sub-${subTabId}`);
+      if (target) target.classList.add('active');
+      if (el) el.classList.add('active');
+    }
+
+    function selectLanguage(card) {
+      document.querySelectorAll('.language-card').forEach(c => {
+        c.classList.remove('selected');
+        const check = c.querySelector('.lang-check');
+        if (check) check.style.display = 'none';
+      });
+      card.classList.add('selected');
+      const check = card.querySelector('.lang-check');
+      if (check) check.style.display = 'block';
+    }
+
+    function selectPresetAmount(amount, el) {
+      document.querySelectorAll('.btn-preset-amount').forEach(btn => btn.classList.remove('active'));
+      if (el) el.classList.add('active');
+      const customInput = document.getElementById('custom-donation-amount');
+      if (customInput) customInput.value = amount;
+    }
+
+    function toggleFaq(btn) {
+      const row = btn.closest('.faq-item-row');
+      if (row) {
+        row.classList.toggle('active');
+      }
+    }
+
+    function filterFaqs() {
+      const query = (document.getElementById('help-search')?.value || '').toLowerCase().trim();
+      const rows = document.querySelectorAll('.faq-item-row');
+
+      rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        if (!query || text.includes(query)) {
+          row.style.display = 'block';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    }
+
+    function filterAlumni() {
+      const query = (document.getElementById('directory-search')?.value || '').toLowerCase().trim();
+      const year = document.getElementById('filter-year')?.value || '';
+      const degree = document.getElementById('filter-degree')?.value || '';
+
+      const cards = document.querySelectorAll('.alumni-card');
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const name = (card.getAttribute('data-name') || '').toLowerCase();
+        const company = (card.getAttribute('data-company') || '').toLowerCase();
+        const role = (card.getAttribute('data-role') || '').toLowerCase();
+        const cardYear = card.getAttribute('data-year') || '';
+        const cardDegree = card.getAttribute('data-degree') || '';
+
+        const matchesQuery = !query || name.includes(query) || company.includes(query) || role.includes(query);
+        const matchesYear = !year || cardYear === year;
+        const matchesDegree = !degree || cardDegree === degree;
+
+        if (matchesQuery && matchesYear && matchesDegree) {
+          card.style.display = 'flex';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      const countEl = document.getElementById('alumni-count');
+      if (countEl) {
+        countEl.textContent = `Showing ${visibleCount} of ${cards.length} alumni`;
+      }
+    }
+  </script>
+</body>
+
+</html>
